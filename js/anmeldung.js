@@ -54,7 +54,7 @@
       .then(function (daten) { termine = daten.veranstaltungen || []; anzeigen(); })
       .catch(function () {
         leerTitel.textContent = 'Termine konnten nicht geladen werden';
-        leerText.textContent = 'Bitte versuchen Sie es später noch einmal oder schreiben Sie uns über die Kontaktseite.';
+        leerText.textContent = 'Bitte versuchen Sie es später noch einmal.';
         liste.removeAttribute('aria-busy');
       });
   }

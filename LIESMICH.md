@@ -20,6 +20,9 @@ steht in `.assetsignore`.
 - `datenschutz.html`: Straße, Löschfrist der Logdaten, Statistik-Tool
 - `kontakt.html`: Straße
 - `verein.html`: Namen des Vorstands
+- **E-Mail-Adresse:** vorerst entfernt, weil es noch kein Postfach gibt. Sobald eine Adresse
+  funktioniert, wieder eintragen in `kontakt.html`, `impressum.html` (dort Pflicht),
+  `datenschutz.html` und `verein.html`.
 
 ## Neue Veranstaltung anlegen
 1. `daten/veranstaltungen.json` öffnen.
