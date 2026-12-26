@@ -2,6 +2,7 @@
 //   img/vorschau.png          1200 × 630  Vorschaubild für Google, WhatsApp, Facebook
 //   img/logo-512.png          512 × 512   Logo für Google (strukturierte Daten)
 //   img/logo-192.png          192 × 192   Favicon für Google und Android
+//   favicon.ico               48 × 48     Symbol für Browser und Suchmaschinen
 //   img/apple-touch-icon.png  180 × 180   Symbol für iPhone/iPad-Startbildschirm
 // Aufruf: npm run bilder
 const fs = require('fs');
@@ -34,6 +35,20 @@ img{display:block;width:${groesse}px;height:${groesse}px}</style></head>
       ], ziel);
       console.log(`✓ img/${name}`);
     }
+
+    // favicon.ico: ein 48er-PNG mit ICO-Kopf davor
+    fs.writeFileSync(tmp, ICON_SEITE(48, 'transparent'));
+    const klein = path.join(WURZEL, 'werkzeuge', '_icon.png');
+    await browser([`--screenshot=${klein}`, '--window-size=48,48', '--default-background-color=00000000', `${basis}/werkzeuge/_icon.html`], klein);
+    const png = fs.readFileSync(klein);
+    fs.rmSync(klein, { force: true });
+    const kopf = Buffer.alloc(22);
+    kopf.writeUInt16LE(1, 2); kopf.writeUInt16LE(1, 4);          // Typ Symbol, ein Bild
+    kopf[6] = 48; kopf[7] = 48;
+    kopf.writeUInt16LE(1, 10); kopf.writeUInt16LE(32, 12);
+    kopf.writeUInt32LE(png.length, 14); kopf.writeUInt32LE(22, 18);
+    fs.writeFileSync(path.join(WURZEL, 'favicon.ico'), Buffer.concat([kopf, png]));
+    console.log('✓ favicon.ico');
   } finally {
     fs.rmSync(tmp, { force: true });
     server.close();

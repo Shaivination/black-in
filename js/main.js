@@ -4,10 +4,31 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+    var menueSetzen = function (open) {
+      nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.firstElementChild.textContent = open ? '✕' : '☰';
+    };
+    toggle.addEventListener('click', function () { menueSetzen(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { menueSetzen(false); toggle.focus(); }
     });
+  }
+
+  // Themenleiste (Vorsorge-Wissen): zeigt, bei welchem Thema man gerade ist
+  var toc = document.querySelector('.toc');
+  if (toc && 'IntersectionObserver' in window) {
+    var beobachter = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        var link = toc.querySelector('a[href="#' + e.target.id + '"]');
+        if (!link) return;
+        if (e.isIntersecting) {
+          link.setAttribute('aria-current', 'true');
+          toc.scrollLeft = link.offsetLeft - 20;
+        } else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-30% 0px -69% 0px' });
+    document.querySelectorAll('.topic[id]').forEach(function (t) { beobachter.observe(t); });
   }
 
   // Jahreszahl im Footer

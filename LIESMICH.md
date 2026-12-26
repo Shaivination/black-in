@@ -136,3 +136,20 @@ danach die PDFs mit hochladen. Ein neues Thema in `wissen.html` bekommt automati
 ## Besucherstatistik
 Den Matomo- oder Plausible-Code in **jeder** HTML-Datei an der Stelle
 `<!-- Besucherstatistik ... -->` im `<head>` einfügen.
+
+## Bei Google und Co. gefunden werden
+| Datei | Wofür |
+|---|---|
+| `sitemap.xml` | Liste aller Seiten und PDFs für Suchmaschinen. Nach Änderungen `lastmod` anpassen |
+| `robots.txt` | Erlaubt Suchmaschinen alles. Wirkt erst mit eigener Domain |
+| `404.html` | Fehlerseite mit Links zurück zur Website |
+| `site.webmanifest`, `favicon.ico` | Name und Symbol für Handy, Browser und Suchergebnisse |
+| `README.md` | Startseite des Projekts auf GitHub mit Link zur Website |
+
+Titel, Beschreibung, Vorschaubild und strukturierte Daten (JSON-LD) stehen im `<head>` jeder Seite.
+Die Website muss **einmal bei der Google Search Console angemeldet** werden (search.google.com/search-console,
+Typ „URL-Präfix“, Adresse der Website). Danach dort unter „Sitemaps“ `sitemap.xml` einreichen.
+
+## Design
+Licht kommt nur von der Glühbirne: Leuchten sparsam einsetzen. Große Überschriften verwenden Georgia,
+die Schrift aus dem Logo. Die drei Phasen (`.phasen`) sind eine Leitung: hell, dunkel, hell.

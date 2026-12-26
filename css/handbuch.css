@@ -22,6 +22,7 @@ body.handbuch {
 .handbuch .tag, .handbuch .vwn .card h3 .tag { background: #fff6d2 !important; color: #6b4600 !important; border-color: #e3c25a !important; }
 .handbuch .liste-titel { color: #8a5a00; }
 .handbuch .number { background: #fff; border-color: var(--line); }
+.handbuch .number.main { border-color: #9a3a20; }
 .handbuch .number b { color: #9a3a20; text-shadow: none; }
 .handbuch .number span { color: var(--muted); }
 .handbuch table.simple th { background: #f4f1ea; color: #111; }
@@ -52,7 +53,10 @@ body.handbuch {
 
 /* Nummern und Felder zum Eintragen */
 .hb-nummern { padding: 20px 0; }
-.hb-nummern .numbers { grid-template-columns: repeat(4, 1fr); }
+.hb-nummern .numbers { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hb-nummern .number { padding: 10px 14px; }
+.hb-nummern .number.main { grid-row: auto; grid-column: 1 / -1; }
+.hb-nummern .number.main b { font-size: 2.6rem; }
 .hb-eigene { margin-top: 24px; }
 .hb-zeile { display: flex; align-items: flex-end; gap: 12px; margin: 0 0 14px; }
 .hb-zeile span { flex: none; width: 210px; }
@@ -77,8 +81,10 @@ body.handbuch {
   .handbuch table.simple th { background: #f4f1ea !important; }
 
   .hb-deckblatt { break-after: page; padding-top: 30mm; }
-  .hb-inhaltsverzeichnis { padding-bottom: 6mm; }   /* Inhalt und Nummern teilen sich eine Seite */
-  .hb-nummern { break-after: page; }
+  .hb-inhaltsverzeichnis { padding: 0 0 6mm; }   /* Inhalt und Nummern teilen sich eine Seite */
+  .hb-inhaltsverzeichnis ol { line-height: 1.65; margin: 0; }
+  .hb-nummern { break-after: page; padding: 0; }
+  .hb-eigene { margin-top: 14px; }
   .handbuch .topic { break-before: page; border: 0; padding: 0; }
   .hb-kopf + .topic { break-before: auto; padding-top: 6mm; }
   .handbuch li, .handbuch .number, .handbuch tr, .hb-zeile, .handbuch .grid-3 > .card, .handbuch .cl-group { break-inside: avoid; }
@@ -89,6 +95,12 @@ body.handbuch {
   .handbuch .grid-2 { grid-template-columns: 1fr 1fr; gap: 8pt; }
   .handbuch .card { padding: 8pt; }
   .handbuch .topic-head { margin-bottom: 10pt; }
+  /* Platzsparend auf Papier: gleiche Maße unabhängig vom Design der Website */
+  .handbuch .cl-list label { padding: 5pt 0; }
+  .handbuch .cl-list input { width: 14pt; height: 14pt; }
+  .handbuch .tag { font-size: 7.5pt; padding: 1pt 5pt; }
+  .handbuch .liste-titel { font-size: 9pt; }
+  .handbuch ul.check li { margin-bottom: 5pt; }
   .handbuch h2 { font-size: 18pt; }
   .handbuch h3 { font-size: 12pt; }
   .hb-notruf { margin-top: 10mm; }

@@ -1,6 +1,6 @@
 // Stellt die Website-Adresse in allen Dateien um, z. B. beim Umzug auf die eigene Domain.
 // Aufruf: npm run adresse -- https://www.black-in.at
-// Betrifft: Google-/Vorschau-Angaben in allen Seiten, sitemap.xml, robots.txt.
+// Betrifft: Google-/Vorschau-Angaben in allen Seiten, sitemap.xml, robots.txt, README.md.
 const fs = require('fs');
 const path = require('path');
 const WURZEL = path.join(__dirname, '..');
@@ -15,7 +15,7 @@ const alt = (index.match(/<link rel="canonical" href="([^"]+)\/">/) || [])[1];
 if (!alt) { console.error('Alte Adresse nicht gefunden (canonical in index.html).'); process.exit(1); }
 if (alt === neu) { console.log('Adresse ist bereits', neu); process.exit(0); }
 
-const dateien = fs.readdirSync(WURZEL).filter(f => f.endsWith('.html')).concat(['sitemap.xml', 'robots.txt']);
+const dateien = fs.readdirSync(WURZEL).filter(f => f.endsWith('.html')).concat(['sitemap.xml', 'robots.txt', 'README.md']);
 let anzahl = 0;
 for (const datei of dateien) {
   const voll = path.join(WURZEL, datei);
