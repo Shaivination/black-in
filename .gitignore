@@ -4,3 +4,6 @@ node_modules/
 .dev.vars.*
 .env
 .env.*
+
+# Entwürfe bleiben nur auf diesem PC (GitHub Pages würde sie sonst öffentlich ausliefern)
+entwuerfe/

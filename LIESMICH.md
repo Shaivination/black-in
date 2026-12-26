@@ -17,7 +17,10 @@ steht in `.assetsignore`.
 
 ## Vor dem Veröffentlichen ausfüllen (gelb markiert, Suche nach `todo`)
 - `impressum.html`: Straße, Name des Präsidenten
-- `datenschutz.html`: Straße, Löschfrist der Logdaten, Statistik-Tool
+- `datenschutz.html`: beschreibt den jetzigen Stand (GitHub Pages, keine Statistik, keine Anmeldung).
+  Der Text für die Anmeldung mit Cloudflare und Brevo liegt als Entwurf in
+  `entwuerfe/datenschutz-anmeldung.html` (nur auf diesem PC, nicht im Git).
+  **Vor dem Umzug zu Cloudflare oder dem Einbau einer Statistik anpassen.**
 - `kontakt.html`: Straße
 - `verein.html`: Namen des Vorstands
 - **E-Mail-Adresse:** vorerst entfernt, weil es noch kein Postfach gibt. Sobald eine Adresse
