@@ -16,7 +16,7 @@ Was **nicht** öffentlich ausgeliefert werden darf (Worker-Code, Daten, Konfigur
 steht in `.assetsignore`.
 
 ## Vor dem Veröffentlichen ausfüllen (gelb markiert, Suche nach `todo`)
-- `impressum.html`: Straße, ZVR-Zahl, Name des Präsidenten
+- `impressum.html`: Straße, Name des Präsidenten
 - `datenschutz.html`: Straße, Löschfrist der Logdaten, Statistik-Tool
 - `kontakt.html`: Straße
 - `verein.html`: Namen des Vorstands
